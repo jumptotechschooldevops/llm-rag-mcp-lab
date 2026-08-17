@@ -1,0 +1,36 @@
+JUMPToTECH BANKING PLATFORM
+PRODUCTION RUNBOOK
+
+Application:
+payment-service
+
+Environment:
+production
+
+Kubernetes Cluster:
+banking-prod-eks
+
+AWS Region:
+us-east-1
+
+Database:
+PostgreSQL
+
+Database Host:
+payments-prod.internal
+
+Common Incident:
+Payment service returns HTTP 500 when
+DB_HOST is configured incorrectly.
+
+Troubleshooting procedure:
+
+1. Check payment-service pod status.
+2. Check application logs.
+3. Verify DB_HOST.
+4. Test connectivity to PostgreSQL.
+5. Check Kubernetes Secret payment-db-secret.
+
+Rollback command:
+
+helm rollback payment-service 3
